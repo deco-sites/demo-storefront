@@ -1,15 +1,17 @@
 /**
  * Search form. Submits to /s?q=<term>; as the user types, suggestions are
- * fetched via HTMX (kept for now — the suggestions migration is its own task).
+ * fetched from the configured loader and rendered inline.
  */
-import { useEffect, useId, useRef } from "react";
+import { useEffect, useRef } from "react";
+import { useStore } from "@tanstack/react-store";
 import { Suggestion } from "@decocms/apps-commerce/types";
 import { SEARCHBAR_INPUT_FORM_ID, SEARCHBAR_POPUP_ID } from "../../../constants";
-import { useComponent } from "../../../sections/Component";
 import Icon from "../../ui/Icon";
-import { Props as SuggestionProps } from "./Suggestions";
-import { asResolved } from "~/types/deco";
+import Suggestions from "./Suggestions";
 import { type Resolved } from "~/types/deco";
+import { useSuggestions } from "~/sdk/useSuggestions";
+
+const SUGGESTIONS_DEBOUNCE_MS = 300;
 
 // When user clicks on the search button, navigate it to
 export const ACTION = "/s";
@@ -27,14 +29,21 @@ export interface SearchbarProps {
   loader: Resolved<Suggestion | null>;
 }
 
-const Suggestions = "./Suggestions.tsx";
-
 export default function Searchbar({
   placeholder = "What are you looking for?",
   loader,
 }: SearchbarProps) {
-  const slot = useId();
   const inputRef = useRef<HTMLInputElement>(null);
+  const { payload, setQuery } = useSuggestions(loader);
+  const suggestion = useStore(payload.store, (state) => state);
+
+  const debounceRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const handleInputChange = (value: string) => {
+    if (!loader) return;
+    clearTimeout(debounceRef.current);
+    debounceRef.current = setTimeout(() => setQuery(value), SUGGESTIONS_DEBOUNCE_MS);
+  };
+  useEffect(() => () => clearTimeout(debounceRef.current), []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -82,8 +91,7 @@ export default function Searchbar({
           form={SEARCHBAR_INPUT_FORM_ID}
           tabIndex={-1}
         >
-          <span className="loading loading-spinner loading-xs hidden [.htmx-request_&]:inline" />
-          <Icon id="search" className="inline [.htmx-request_&]:hidden" />
+          <Icon id="search" />
         </button>
         <input
           ref={inputRef}
@@ -93,16 +101,7 @@ export default function Searchbar({
           name={NAME}
           placeholder={placeholder}
           autoComplete="off"
-          hx-target={`#${slot}`}
-          hx-post={
-            loader &&
-            useComponent<SuggestionProps>(Suggestions, {
-              loader: asResolved(loader),
-            })
-          }
-          hx-trigger={`input changed delay:300ms, ${NAME}`}
-          hx-indicator={`#${SEARCHBAR_INPUT_FORM_ID}`}
-          hx-swap="innerHTML"
+          onChange={(e) => handleInputChange(e.target.value)}
         />
         <label
           className="btn btn-ghost btn-square hidden shrink-0 sm:inline-flex no-animation"
@@ -113,8 +112,7 @@ export default function Searchbar({
         </label>
       </form>
 
-      {/* Suggestions slot */}
-      <div id={slot} />
+      <Suggestions suggestion={suggestion} />
     </div>
   );
 }

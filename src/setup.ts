@@ -171,4 +171,8 @@ registerInvokeHandlers({
     (await import("./actions/address/submit")).default(props, req),
   "site/actions/address/submit": async (props, req) =>
     (await import("./actions/address/submit")).default(props, req),
+  "site/loaders/searchSuggestions.ts": async (props) =>
+    (await import("./loaders/searchSuggestions")).default(props),
+  "site/loaders/searchSuggestions": async (props) =>
+    (await import("./loaders/searchSuggestions")).default(props),
 });

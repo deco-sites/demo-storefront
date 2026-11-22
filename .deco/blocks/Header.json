@@ -4,7 +4,10 @@
     "placeholder": "What are you looking for?",
     "loader": {
       "__resolveType": "resolved",
-      "data": null
+      "data": {
+        "__resolveType": "site/loaders/searchSuggestions.ts",
+        "count": 4
+      }
     }
   },
   "alerts": [],
