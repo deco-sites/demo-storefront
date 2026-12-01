@@ -185,6 +185,11 @@ p { text-wrap: pretty; }
 }
 .weather .dot { width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: .6; }
 .weather .ico { width: 18px; height: 18px; }
+/* desktop (landscape): the photo is a square as tall as the hero, anchored right; copy sits on the dark field to its left */
+@media (min-width: 721px) and (min-aspect-ratio: 1/1) {
+  .hero-media { inset: 0 0 0 auto; height: 100%; aspect-ratio: 1 / 1; }
+  .hero-media img { object-position: var(--pos, 50% 50%); }
+}
 @keyframes settle { from { transform: scale(1.06); opacity: .6; } to { transform: scale(1); opacity: 1; } }
 @media (max-width: 720px) {
   .hero-scene { min-height: 660px; height: 94svh; }
