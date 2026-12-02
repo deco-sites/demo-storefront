@@ -33,8 +33,8 @@
   "license": "MIT",
   "dependencies": {
     "@decocms/apps-shopify": "^8.23.0",
-    "@decocms/blocks": "^8.23.0",
-    "@decocms/tanstack": "^8.23.0",
+    "@decocms/blocks": "^8.23.1",
+    "@decocms/tanstack": "^8.23.1",
     "@tanstack/react-query": "5.90.21",
     "@tanstack/react-router": "1.170.39",
     "@tanstack/react-start": "1.168.58",
