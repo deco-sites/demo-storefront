@@ -6,8 +6,8 @@
       "name": "demo-storefront",
       "dependencies": {
         "@decocms/apps-shopify": "^8.23.0",
-        "@decocms/blocks": "^8.23.1",
-        "@decocms/tanstack": "^8.23.1",
+        "@decocms/blocks": "file:./vendor/decocms-blocks-8.99.0.tgz",
+        "@decocms/tanstack": "file:./vendor/decocms-tanstack-8.99.0.tgz",
         "@tanstack/react-query": "5.90.21",
         "@tanstack/react-router": "1.170.39",
         "@tanstack/react-start": "1.168.58",
@@ -36,6 +36,9 @@
         "wrangler": "^4.72.0",
       },
     },
+  },
+  "overrides": {
+    "@decocms/blocks": "file:./vendor/decocms-blocks-8.99.0.tgz",
   },
   "packages": {
     "@babel/code-frame": ["@babel/code-frame@7.29.0", "", { "dependencies": { "@babel/helper-validator-identifier": "^7.28.5", "js-tokens": "^4.0.0", "picocolors": "^1.1.1" } }, "sha512-9NhCeYjq9+3uxgdtp20LSiJXJvN0FeCtNGpJxuMFZ1Kv3cWUNb6DOhJwUvcVCzKGR66cw4njwM6hrJLqgOwbcw=="],
@@ -96,9 +99,9 @@
 
     "@decocms/apps-shopify": ["@decocms/apps-shopify@8.23.0", "", { "peerDependencies": { "@decocms/blocks": "^8.20.1" } }, "sha512-YagqTOszC0V6jDFiu+9GN9q/Kf4VMedk3tdxRMkBUZotROb6sxvJ1NcKgAZ88xoF5GpnvWrpJRKfT0Gu0HKXLw=="],
 
-    "@decocms/blocks": ["@decocms/blocks@8.23.1", "", { "dependencies": { "ajv": "^8.20.0", "zod": "^4.4.3" }, "peerDependencies": { "react": "^19.0.0", "typescript": "^5.0.0", "vite": ">=6.0.0" }, "optionalPeers": ["vite"], "bin": { "deco": "bin/deco.js" } }, "sha512-Pi01wBZ58dpgiwVE2/4LRuezJCjd59QLDvzgZVsdxPBhcyse8k1muCf1WbYgaE5PDpkV45oHAY5HNFuEtPrszA=="],
+    "@decocms/blocks": ["@decocms/blocks@./vendor/decocms-blocks-8.99.0.tgz", { "dependencies": { "ajv": "^8.20.0", "zod": "^4.4.3" }, "peerDependencies": { "react": "^19.0.0", "typescript": "^5.0.0", "vite": ">=6.0.0" }, "optionalPeers": ["vite"], "bin": { "deco": "./bin/deco.js" } }, "sha512-8Xn4/j+iCsRYBZNaG+XB+Np34VISewQHyNlMoJmu5snvWvzSt+liJm/i4751/gFpEmNVExK/Bav8RtOEUWdUxQ=="],
 
-    "@decocms/tanstack": ["@decocms/tanstack@8.23.1", "", { "dependencies": { "isbot": "^5.1.44" }, "peerDependencies": { "@decocms/blocks": "^8.21.0", "@tanstack/react-router": ">=1.166.0", "@tanstack/react-start": ">=1.166.0", "react": "^19.0.0", "react-dom": "^19.0.0", "vite": ">=7.0.0" }, "optionalPeers": ["react-dom", "vite"] }, "sha512-AlPaMHHtfCeavLlIdPFmfn5Fc9BhX5Z6QWLm9c9bKaDJjzW7s5RVVrVHeNoaKauVOkhrNJcPrK9+SxgVDzLOag=="],
+    "@decocms/tanstack": ["@decocms/tanstack@./vendor/decocms-tanstack-8.99.0.tgz", { "dependencies": { "isbot": "^5.1.44" }, "peerDependencies": { "@decocms/blocks": "^8.24.0", "@tanstack/react-router": ">=1.166.0", "@tanstack/react-start": ">=1.166.0", "react": "^19.0.0", "react-dom": "^19.0.0", "vite": ">=7.0.0" }, "optionalPeers": ["react-dom", "vite"] }, "sha512-jimZH5Srq2KY2Kg8f+Lk8dSRb7k+g+d9TD1O0zLDftHYgJyTCZGgV/uAVbLk0QqXRmatyCXnXrvu1aXl8cnthA=="],
 
     "@emnapi/core": ["@emnapi/core@1.10.0", "", { "dependencies": { "@emnapi/wasi-threads": "1.2.1", "tslib": "^2.4.0" } }, "sha512-yq6OkJ4p82CAfPl0u9mQebQHKPJkY7WrIuk205cTYnYe+k2Z8YBh11FrbRG/H6ihirqcacOgl2BIO8oyMQLeXw=="],
 

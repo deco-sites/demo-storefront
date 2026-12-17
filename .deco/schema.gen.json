@@ -1,7 +1,7 @@
 {
   "major": 1,
   "blocksMajor": 8,
-  "version": "8.17.0",
+  "version": "8.99.0",
   "namespace": "site",
   "site": "demo-storefront",
   "manifest": {
@@ -37,6 +37,10 @@
         },
         "manifesto": {
           "$ref": "#/definitions/bWFuaWZlc3Rv",
+          "namespace": "site"
+        },
+        "hotspot-banner": {
+          "$ref": "#/definitions/aG90c3BvdC1iYW5uZXI=",
           "namespace": "site"
         },
         "sizing-story": {
@@ -1279,6 +1283,83 @@
               "manifesto"
             ],
             "default": "manifesto"
+          }
+        }
+      },
+      "aG90c3BvdC1iYW5uZXI=@Props": {
+        "type": "object",
+        "properties": {
+          "banner": {
+            "type": "object",
+            "properties": {
+              "image": {
+                "type": "string",
+                "format": "image-uri",
+                "title": "Image"
+              },
+              "pins": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "x": {
+                      "type": "number",
+                      "title": "Horizontal (%)"
+                    },
+                    "y": {
+                      "type": "number",
+                      "title": "Vertical (%)"
+                    },
+                    "href": {
+                      "type": "string",
+                      "title": "Product link"
+                    },
+                    "label": {
+                      "type": "string",
+                      "nullable": true,
+                      "title": "Label"
+                    }
+                  },
+                  "required": [
+                    "x",
+                    "y",
+                    "href"
+                  ],
+                  "description": "A pin on the image: where it sits, in % of the image's width and height."
+                },
+                "title": "Pins"
+              }
+            },
+            "required": [
+              "image",
+              "pins"
+            ],
+            "title": "Banner",
+            "widget": "hotspots"
+          }
+        },
+        "required": [
+          "banner"
+        ]
+      },
+      "aG90c3BvdC1iYW5uZXI=": {
+        "title": "Hotspot Banner",
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/definitions/aG90c3BvdC1iYW5uZXI=@Props"
+          }
+        ],
+        "required": [
+          "__resolveType"
+        ],
+        "properties": {
+          "__resolveType": {
+            "type": "string",
+            "enum": [
+              "hotspot-banner"
+            ],
+            "default": "hotspot-banner"
           }
         }
       },
@@ -2919,7 +3000,7 @@
       },
       "c3BsaXQtdHJhZmZpYw==": {
         "title": "split-traffic",
-        "description": "A/B tests: each name with the percentage of visitors in it (0 off, 100 everyone); resolves to whether the visitor is in each. The type of the saved block experiments",
+        "description": "A/B tests: each name with the percentage of visitors in it (0 off, 100 everyone); a name parent/child takes that percentage of parent's visitors; resolves to whether the visitor is in each. The type of the saved block experiments",
         "icon": "flask",
         "additionalProperties": {
           "type": "integer",
@@ -3484,6 +3565,10 @@
             "inputSchema": "#/definitions/bWFuaWZlc3Rv@Props"
           },
           {
+            "$ref": "#/definitions/aG90c3BvdC1iYW5uZXI=",
+            "inputSchema": "#/definitions/aG90c3BvdC1iYW5uZXI=@Props"
+          },
+          {
             "$ref": "#/definitions/c2l6aW5nLXN0b3J5",
             "inputSchema": "#/definitions/c2l6aW5nLXN0b3J5@Props"
           },
@@ -3559,6 +3644,10 @@
           {
             "$ref": "#/definitions/bWFuaWZlc3Rv",
             "inputSchema": "#/definitions/bWFuaWZlc3Rv@Props"
+          },
+          {
+            "$ref": "#/definitions/aG90c3BvdC1iYW5uZXI=",
+            "inputSchema": "#/definitions/aG90c3BvdC1iYW5uZXI=@Props"
           },
           {
             "$ref": "#/definitions/c2l6aW5nLXN0b3J5",
