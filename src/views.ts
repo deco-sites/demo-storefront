@@ -14,6 +14,7 @@ import * as IntroStatement from "./sections/Capy/IntroStatement";
 import * as JournalCards from "./sections/Capy/JournalCards";
 import * as LifestyleBanner from "./sections/Capy/LifestyleBanner";
 import * as Manifesto from "./sections/Capy/Manifesto";
+import * as HotspotBanner from "./sections/Capy/HotspotBanner";
 import * as Newsletter from "./sections/Capy/Newsletter";
 import * as ProductDetails from "./sections/Capy/ProductDetails";
 import * as ProductListing from "./sections/Capy/ProductListing";
@@ -36,6 +37,7 @@ export const views: Record<string, SectionView> = {
   "collection-scene": CollectionScene,
   "product-rail": ProductRail,
   manifesto: Manifesto,
+  "hotspot-banner": HotspotBanner,
   "sizing-story": SizingStory,
   "journal-cards": JournalCards,
   "collection-header": CollectionHeader,
