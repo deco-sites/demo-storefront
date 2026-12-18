@@ -1,5 +1,6 @@
 /** JournalCards (capybara redesign): three Riverbank notes, as photo cards or a type card. */
 import { Ico } from "~/components/capy/Icons";
+import { defineEdit } from "~/edit/define";
 import Img from "~/components/capy/Img";
 import type { CapyImage, Cta } from "~/components/capy/types";
 
@@ -64,15 +65,16 @@ export default function JournalCards({
           {link && (
             <div className="tools">
               <a className="ulink" href={link.href}>
-                {link.label} <Ico name="arrow" />
+                <span data-field="link-label">{link.label}</span> <Ico name="arrow" />
               </a>
             </div>
           )}
         </div>
         <div className="jgrid">
-          {posts.map((post) => (
+          {posts.map((post, index) => (
             <a
-              key={post.title}
+              // By position: titles repeat (a new post has a blank one).
+              key={index}
               className={`jcard rise${post.type ? " jcard-type" : ""}`}
               href={post.href || "#"}
             >
@@ -115,3 +117,27 @@ export default function JournalCards({
     </div>
   );
 }
+
+/**
+ * Editing in the editor's preview (src/edit/define.tsx): the heading, the dek and the link's label
+ * as text; the posts reorder, add and remove; each post's category, title and dek as text and its
+ * photo through the editor's asset picker. Text that is empty isn't rendered (category, dek), so it
+ * is edited in the side form.
+ */
+export const Edit = defineEdit<Props>(({ Section, Text, Image, List }) => (
+  <Section>
+    <Text field="title" at=".sec-head .h2" />
+    <Text field="dek" at=".sec-head .sec-dek" />
+    <Text field="link.label" at='[data-field="link-label"]' />
+    <List field="posts" at=".jgrid > .jcard">
+      {(i) => (
+        <>
+          <Image field={`posts[${i}].image.src`} at=".ph:not(.type)" />
+          <Text field={`posts[${i}].category`} at=".cat" />
+          <Text field={`posts[${i}].title`} at=".h3" />
+          <Text field={`posts[${i}].dek`} at=".dek" />
+        </>
+      )}
+    </List>
+  </Section>
+));

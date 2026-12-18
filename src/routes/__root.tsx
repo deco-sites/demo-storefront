@@ -1,8 +1,11 @@
-import { createRootRouteWithContext } from "@tanstack/react-router";
+import { studioOrigins } from "@decocms/tanstack";
+import { createRootRouteWithContext, useRouterState } from "@tanstack/react-router";
 import type { QueryClient } from "@tanstack/react-query";
 import { CART_QUERY_KEY, getCartServerFn } from "../platform/cart";
 import { getUserServerFn, USER_QUERY_KEY } from "../platform/user";
+import { EditHost } from "../edit/EditHost";
 import { RootDocument } from "../runtime/RootDocument";
+import { views } from "../views";
 // @ts-ignore Vite ?url import
 import appCss from "../styles/app.css?url";
 
@@ -65,9 +68,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootLayout() {
+  const location = useRouterState({
+    select: (s) =>
+      s.resolvedLocation ? s.resolvedLocation.pathname + s.resolvedLocation.searchStr : undefined,
+  });
   return (
     // The bag drawer renders with the Header section (src/sections/Capy/Header.tsx), which carries
     // its editable settings.
-    <RootDocument />
+    <RootDocument>
+      {/* Editing a section inside the editor's preview; inert unless a trusted editor frames the page. */}
+      <EditHost views={views} trustedOrigins={studioOrigins()} location={location} />
+    </RootDocument>
   );
 }

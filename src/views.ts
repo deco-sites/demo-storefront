@@ -3,6 +3,7 @@
  * the sections' block types (.deco/index.ts).
  */
 import type { ComponentType } from "react";
+import type { EditComponent } from "./edit/define";
 import * as ClassicProductShelf from "./sections/Product/ProductShelf";
 import * as CollectionCards from "./sections/Capy/CollectionCards";
 import * as CollectionHeader from "./sections/Capy/CollectionHeader";
@@ -26,6 +27,8 @@ export interface SectionView {
   default: ComponentType<any>;
   /** The landmark the section renders, so the page keeps it out of `<main>` (src/runtime/PageView.tsx). */
   landmark?: "header" | "footer";
+  /** How the section is edited inside the editor's preview (src/edit/define.tsx), when it is. */
+  Edit?: EditComponent<any>;
 }
 
 export const views: Record<string, SectionView> = {
