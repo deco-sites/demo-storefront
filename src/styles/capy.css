@@ -333,6 +333,8 @@ p { text-wrap: pretty; }
 }
 
 /* ---------- manifesto (Manifesto) ---------- */
+/* Hotspot Banner: the section below (Manifesto) has no top padding, so the space is this one's. */
+.hotspot-sec { padding: 0 0 var(--sec); }
 .manifesto { padding: 0 0 var(--sec); }
 .manifesto .mgrid { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gap); align-items: center; }
 .manifesto figure { grid-column: 1 / span 6; }
