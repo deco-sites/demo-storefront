@@ -716,6 +716,11 @@
             "nullable": true,
             "title": "Kicker"
           },
+          "badge": {
+            "type": "string",
+            "nullable": true,
+            "title": "Badge"
+          },
           "title": {
             "type": "string",
             "title": "Headline"
