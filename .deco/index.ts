@@ -14,6 +14,7 @@ import {
   currentListingPage,
   currentProductPage,
   selectedProducts,
+  productByHandle,
 } from "../src/loaders/capyProducts";
 import { device } from "../src/blocks/matchers";
 import { seo } from "../src/blocks/seo";
@@ -32,7 +33,11 @@ import {
   type Props as ProductRailProps,
 } from "../src/sections/Capy/ProductRail";
 import type { Props as ManifestoProps } from "../src/sections/Capy/Manifesto";
-import type { Props as HotspotBannerProps } from "../src/sections/Capy/HotspotBanner";
+import {
+  loader as loadHotspotBanner,
+  pinTarget,
+  type Props as HotspotBannerProps,
+} from "../src/sections/Capy/HotspotBanner";
 import type { Props as SizingStoryProps } from "../src/sections/Capy/SizingStory";
 import type { Props as JournalCardsProps } from "../src/sections/Capy/JournalCards";
 import type { Props as CollectionHeaderProps } from "../src/sections/Capy/CollectionHeader";
@@ -94,7 +99,19 @@ export default {
   /** @title Manifesto */
   manifesto: async (props: ManifestoProps) => view("manifesto", props),
   /** @title Hotspot Banner */
-  "hotspot-banner": async (props: HotspotBannerProps) => view("hotspot-banner", props),
+  "hotspot-banner": async (props: HotspotBannerProps) =>
+    view(
+      "hotspot-banner",
+      loadHotspotBanner(
+        props,
+        await Promise.all(
+          (props.banner?.pins ?? []).map((pin) => {
+            const target = pinTarget(pin.href);
+            return target ? productByHandle(target.handle) : null;
+          }),
+        ),
+      ),
+    ),
   /** @title Sizing Story */
   "sizing-story": async (props: SizingStoryProps) => view("sizing-story", props),
   /** @title Journal Cards */

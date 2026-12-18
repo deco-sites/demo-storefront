@@ -82,3 +82,25 @@ export function currentListingPage(count = 12): Promise<ProductListingPage | nul
     url,
   );
 }
+
+// Products asked by handle (a pin's link) share one fetch per page render.
+const byHandle = new WeakMap<PageState, Map<string, Promise<ProductDetailsPage | null>>>();
+
+/** The product with this handle (`/products/:handle`), or nothing; one fetch per handle per render. */
+export function productByHandle(handle: string): Promise<ProductDetailsPage | null> {
+  const state = pageState();
+  let pages = byHandle.get(state);
+  if (!pages) {
+    pages = new Map();
+    byHandle.set(state, pages);
+  }
+  let page = pages.get(handle);
+  if (!page) {
+    page = productDetailsPageLoader({
+      slug: handle,
+      metafields: withDecoMetafields(undefined),
+    }).catch(() => null);
+    pages.set(handle, page);
+  }
+  return page;
+}
