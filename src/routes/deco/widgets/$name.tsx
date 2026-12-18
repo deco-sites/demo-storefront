@@ -14,5 +14,11 @@ export const Route = createFileRoute("/deco/widgets/$name")({
 function WidgetPage() {
   const { name } = Route.useParams();
   const { trustedOrigins } = Route.useLoaderData();
-  return <WidgetHost name={name} widgets={widgets} trustedOrigins={trustedOrigins} />;
+  return (
+    <>
+      {/* The editor frames this page inside its own form: no site background, no page margin. */}
+      <style>{"html,body{background:transparent!important;margin:0}"}</style>
+      <WidgetHost name={name} widgets={widgets} trustedOrigins={trustedOrigins} />
+    </>
+  );
 }
