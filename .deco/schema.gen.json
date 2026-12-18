@@ -1,7 +1,7 @@
 {
   "major": 1,
   "blocksMajor": 8,
-  "version": "8.31.0",
+  "version": "8.32.0",
   "namespace": "site",
   "site": "demo-storefront",
   "manifest": {
