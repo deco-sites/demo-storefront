@@ -5,9 +5,9 @@ import {
   removeItemServerFn,
   updateItemQuantityServerFn,
 } from "./cart.actions";
-import { type CartItem, EMPTY_CART, type CartState } from "./cart.types";
+import { CART_QUERY_KEY, type CartItem, EMPTY_CART, type CartState } from "./cart.types";
 
-export const CART_QUERY_KEY = ["cart"] as const;
+export { CART_QUERY_KEY };
 
 interface OptimisticContext {
   prev: CartState;

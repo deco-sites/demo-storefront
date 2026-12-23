@@ -27,6 +27,9 @@ export interface CartState {
   totalQuantity: number;
 }
 
+/** The cart's query key. Here, apart from the hooks, so the root's prefetch (`prefetch.ts`) can use it without the server functions. */
+export const CART_QUERY_KEY = ["cart"] as const;
+
 export const EMPTY_CART: CartState = {
   id: null,
   items: [],
