@@ -2,6 +2,8 @@
 import { Tag } from "~/components/capy/Tag";
 
 export interface Props {
+  /** @title Pré-Título */
+  preTitle?: string;
   /** @title Statement */
   text: string;
   /** @title Collection tags */
@@ -13,10 +15,11 @@ export interface Props {
   }[];
 }
 
-export default function IntroStatement({ text, collections = [] }: Props) {
+export default function IntroStatement({ preTitle, text, collections = [] }: Props) {
   return (
     <div className="intro" data-section="IntroStatement">
       <div className="wrap rise">
+        {preTitle && <p className="eyebrow">{preTitle}</p>}
         <p className="h2">{text}</p>
         {collections.length > 0 && (
           <nav className="intro-tags" aria-label="Collections">
