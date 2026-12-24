@@ -2,7 +2,7 @@ import type { AnalyticsItem } from "../../vendor/commerce/types";
 import { useNavigate } from "@tanstack/react-router";
 import { useSendEvent } from "../../sdk/useSendEvent";
 import { useToggleWishlist, useWishlist } from "../../platform/wishlist";
-import { useUser } from "../../platform/user";
+import { useKnownUser } from "../../platform/user";
 import IconButton from "../ui/IconButton";
 import Button from "../ui/Button";
 
@@ -17,7 +17,7 @@ function WishlistButton({ item, variant = "full" }: Props) {
 
   const { isInWishlist } = useWishlist();
   const toggle = useToggleWishlist();
-  const { isAuthenticated } = useUser();
+  const knownUser = useKnownUser();
   const navigate = useNavigate();
 
   const inWishlist = isInWishlist(productID);
@@ -28,8 +28,11 @@ function WishlistButton({ item, variant = "full" }: Props) {
     event: { name: "add_to_wishlist", params: { items: [item] } },
   });
 
-  const handleClick = () => {
-    if (!isAuthenticated) {
+  // Waits for the user if it is still loading (the root no longer loads it), so a fast click from a
+  // signed-in visitor isn't sent to the login page.
+  const handleClick = async () => {
+    const user = await knownUser();
+    if (!user?.email) {
       navigate({ to: "/login" });
       return;
     }

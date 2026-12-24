@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   getUserServerFn,
   recoverPasswordServerFn,
@@ -6,24 +6,20 @@ import {
   signOutServerFn,
   signUpServerFn,
 } from "./user.actions";
-import type { Person, UserState } from "./user.types";
+import { knownUser, USER_QUERY_KEY, useUserState } from "./user.query";
+import type { UserState } from "./user.types";
 
-export const USER_QUERY_KEY = ["user"] as const;
+export { USER_QUERY_KEY };
 
+/** The user, and `status`/`isPending`: while the load is pending the visitor is neither signed in nor out. */
 export function useUser() {
-  const query = useQuery({
-    queryKey: USER_QUERY_KEY,
-    queryFn: () => getUserServerFn(),
-    staleTime: 60_000,
-    placeholderData: null,
-  });
-  const user: Person | null = query.data ?? null;
-  return {
-    user,
-    isAuthenticated: !!user?.email,
-    isLoading: query.isLoading,
-    error: query.error,
-  };
+  return useUserState(() => getUserServerFn());
+}
+
+/** For a click that needs the user: resolves once it is known, waiting for a pending load. */
+export function useKnownUser() {
+  const qc = useQueryClient();
+  return () => knownUser(qc, () => getUserServerFn());
 }
 
 export function useSignIn() {

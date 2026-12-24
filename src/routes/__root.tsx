@@ -1,8 +1,8 @@
 import { studioOrigins } from "@decocms/tanstack";
 import { createRootRouteWithContext, useRouterState } from "@tanstack/react-router";
 import type { QueryClient } from "@tanstack/react-query";
-import { CART_QUERY_KEY, getCartServerFn } from "../platform/cart";
-import { getUserServerFn, USER_QUERY_KEY } from "../platform/user";
+import { getCartServerFn } from "../platform/cart";
+import { prefetchRoot } from "../platform/prefetch";
 import { EditHost } from "../edit/EditHost";
 import { RootDocument } from "../runtime/RootDocument";
 import { views } from "../views";
@@ -10,24 +10,7 @@ import { views } from "../views";
 import appCss from "../styles/app.css?url";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  beforeLoad: async ({ context }) => {
-    const tasks: Promise<unknown>[] = [];
-    if (!context.queryClient.getQueryData(CART_QUERY_KEY)) {
-      tasks.push(
-        getCartServerFn()
-          .then((cart) => context.queryClient.setQueryData(CART_QUERY_KEY, cart))
-          .catch(() => {}),
-      );
-    }
-    if (!context.queryClient.getQueryData(USER_QUERY_KEY)) {
-      tasks.push(
-        getUserServerFn()
-          .then((user) => context.queryClient.setQueryData(USER_QUERY_KEY, user))
-          .catch(() => {}),
-      );
-    }
-    await Promise.all(tasks);
-  },
+  beforeLoad: ({ context }) => prefetchRoot(context.queryClient, () => getCartServerFn()),
   head: () => ({
     meta: [
       { charSet: "utf-8" },

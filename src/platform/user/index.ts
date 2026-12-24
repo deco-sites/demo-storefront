@@ -11,6 +11,7 @@ export {
   useRecoverPassword,
   useSignIn,
   useSignOut,
+  useKnownUser,
   useSignUp,
   useUser,
 } from "./user.hooks";
