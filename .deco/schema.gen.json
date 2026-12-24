@@ -824,6 +824,11 @@
       "aW50cm8tc3RhdGVtZW50@Props": {
         "type": "object",
         "properties": {
+          "preTitle": {
+            "type": "string",
+            "nullable": true,
+            "title": "Pré-Título"
+          },
           "text": {
             "type": "string",
             "title": "Statement"
