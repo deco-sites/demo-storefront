@@ -13,6 +13,8 @@ export interface Props {
     /** @title Text */
     text: string;
   };
+  /** @title Badge */
+  badge?: string;
   /** @title Headline */
   title: string;
   /** @title Headline, second tone (lime) */
@@ -37,6 +39,7 @@ export interface Props {
 export default function HeroScene({
   image,
   kicker,
+  badge,
   title,
   titleTone,
   lede,
@@ -56,6 +59,7 @@ export default function HeroScene({
             {kicker.text}
           </p>
         )}
+        {badge?.trim() && <span className="tag tag-new">{badge.trim()}</span>}
         <h1 className="display">
           {title} {titleTone && <span className="tone">{titleTone}</span>}
         </h1>
