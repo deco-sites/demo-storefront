@@ -2,6 +2,11 @@
 import { Tag } from "~/components/capy/Tag";
 
 export interface Props {
+  /**
+   * @title Eyebrow
+   * @description Small label above the statement.
+   */
+  eyebrow?: string;
   /** @title Statement */
   text: string;
   /** @title Collection tags */
@@ -13,10 +18,11 @@ export interface Props {
   }[];
 }
 
-export default function IntroStatement({ text, collections = [] }: Props) {
+export default function IntroStatement({ eyebrow, text, collections = [] }: Props) {
   return (
     <div className="intro" data-section="IntroStatement">
       <div className="wrap rise">
+        {eyebrow?.trim() && <div className="kicker">{eyebrow}</div>}
         <p className="h2">{text}</p>
         {collections.length > 0 && (
           <nav className="intro-tags" aria-label="Collections">

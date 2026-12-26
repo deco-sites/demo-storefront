@@ -824,6 +824,12 @@
       "aW50cm8tc3RhdGVtZW50@Props": {
         "type": "object",
         "properties": {
+          "eyebrow": {
+            "type": "string",
+            "nullable": true,
+            "title": "Eyebrow",
+            "description": "Small label above the statement."
+          },
           "text": {
             "type": "string",
             "title": "Statement"
