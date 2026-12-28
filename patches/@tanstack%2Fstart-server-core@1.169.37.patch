@@ -1,0 +1,78 @@
+diff --git a/dist/esm/createStartHandler.js b/dist/esm/createStartHandler.js
+index 2edde9990680d30987b8db068131e7b2cf531ea8..ace7d2cfc669fdf12c8f122b226a745ad372b089 100644
+--- a/dist/esm/createStartHandler.js
++++ b/dist/esm/createStartHandler.js
+@@ -16,7 +16,7 @@ function getStartResponseHeaders(opts) {
+ 		return match.headers;
+ 	}));
+ }
+-var entriesPromise;
++var cachedEntries;
+ var hasWarnedMissingCsrfMiddleware = false;
+ var defaultCsrfMiddleware = createCsrfMiddleware({ filter: (ctx) => ctx.handlerType === "serverFn" });
+ var getCachedBaseManifest = createCachedBaseManifestLoader(() => getStartManifest());
+@@ -36,8 +36,13 @@ async function loadEntries() {
+ 	};
+ }
+ function getEntries() {
+-	if (!entriesPromise) entriesPromise = loadEntries();
+-	return entriesPromise;
++	// Share only the resolved entries. On Workers a pending promise belongs to the request that started it:
++	// if that request goes away it may never settle, and every later request would wait on it forever.
++	if (cachedEntries) return Promise.resolve(cachedEntries);
++	return loadEntries().then((entries) => {
++		cachedEntries ??= entries;
++		return entries;
++	});
+ }
+ function hasCsrfMiddleware(middlewares) {
+ 	return middlewares.some((middleware) => csrfSymbol in middleware);
+diff --git a/dist/esm/finalManifest.js b/dist/esm/finalManifest.js
+index 5b98409b6d8e8b88d23c527e27a56f88b589bcc0..3308a4ed1c8b5614cbd44611157c6ae494d52009 100644
+--- a/dist/esm/finalManifest.js
++++ b/dist/esm/finalManifest.js
+@@ -2,13 +2,14 @@ import { buildManifest, resolveTransformAssetsConfig, transformManifestAssets }
+ import { getStaticHandlerInlineCssDefault, resolveInlineCssForRequest } from "./inlineCss.js";
+ //#region src/finalManifest.ts
+ function createCachedBaseManifestLoader(loadBaseManifest) {
+-	let baseManifestPromise;
++	// Only the resolved manifest is shared, never a pending promise (see getEntries in createStartHandler.js).
++	let cachedBaseManifest;
+ 	return () => {
+-		if (!baseManifestPromise) baseManifestPromise = loadBaseManifest().catch((error) => {
+-			baseManifestPromise = void 0;
+-			throw error;
++		if (cachedBaseManifest) return Promise.resolve(cachedBaseManifest);
++		return loadBaseManifest().then((manifest) => {
++			cachedBaseManifest ??= manifest;
++			return manifest;
+ 		});
+-		return baseManifestPromise;
+ 	};
+ }
+ function createFinalManifestTransformResolver(transformAssets, opts) {
+@@ -79,18 +80,13 @@ function createFinalManifestResolver(opts) {
+ function getFinalManifestCacheKey(inlineCss) {
+ 	return inlineCss ? "inline-css" : "linked-css";
+ }
+-function cacheFinalManifestPromise(cachedFinalManifestPromises, cacheKey, promise) {
+-	const cachedFinalManifestPromise = promise.catch((error) => {
+-		if (cachedFinalManifestPromises.get(cacheKey) === cachedFinalManifestPromise) cachedFinalManifestPromises.delete(cacheKey);
+-		throw error;
++function getOrCreateCachedFinalManifestPromise(cachedFinalManifests, cacheKey, computeFinalManifest) {
++	const cachedFinalManifest = cachedFinalManifests.get(cacheKey);
++	if (cachedFinalManifest) return Promise.resolve(cachedFinalManifest);
++	return Promise.resolve().then(computeFinalManifest).then((manifest) => {
++		if (!cachedFinalManifests.has(cacheKey)) cachedFinalManifests.set(cacheKey, manifest);
++		return manifest;
+ 	});
+-	cachedFinalManifestPromises.set(cacheKey, cachedFinalManifestPromise);
+-	return cachedFinalManifestPromise;
+-}
+-function getOrCreateCachedFinalManifestPromise(cachedFinalManifestPromises, cacheKey, computeFinalManifest) {
+-	const cachedFinalManifestPromise = cachedFinalManifestPromises.get(cacheKey);
+-	if (cachedFinalManifestPromise) return cachedFinalManifestPromise;
+-	return cacheFinalManifestPromise(cachedFinalManifestPromises, cacheKey, Promise.resolve().then(computeFinalManifest));
+ }
+ async function buildFinalManifest(opts) {
+ 	return opts.transformFn ? await transformManifestAssets(opts.base, opts.transformFn, { inlineCss: opts.inlineCss }) : buildManifest(opts.base, { inlineCss: opts.inlineCss });
