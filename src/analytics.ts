@@ -11,7 +11,8 @@
  */
 import { type AnalyticsHandle, createAnalytics } from "@decocms/blocks/analytics/client";
 
-export const PUBLIC_KEY: string = "";
+export const PUBLIC_KEY: string =
+  "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJ1c2UiOiJhbmFseXRpY3MiLCJzaXRlX2lkIjoiZGVtby1zdG9yZWZyb250Iiwic2l0ZV9zbHVnIjoiZGVtby1zdG9yZWZyb250Iiwia2lkIjoiRkZnVjNsOXQycjdFOVJRQnluWm1CQSIsImlhdCI6MTc5ODU3ODkwMX0.WF0QiwzZWlpZXU7JYJK1H3le1CKLkOPeVbdoVQhe_K5fF25sJQvX7p_RkeI69jAgXTsx-Zq7COylKI9ywZ4QCw";
 
 /** The modules the older tag serves for this site, so the same data keeps coming. */
 const modules = ["commerce", "errors", "engagement", "vitals", "heatmap"] as const;
