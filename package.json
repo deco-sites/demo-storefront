@@ -63,6 +63,7 @@
     "wrangler": "^4.72.0"
   },
   "patchedDependencies": {
-    "@tanstack/start-server-core@1.169.37": "patches/@tanstack%2Fstart-server-core@1.169.37.patch"
+    "@tanstack/start-server-core@1.169.37": "patches/@tanstack%2Fstart-server-core@1.169.37.patch",
+    "@decocms/blocks@8.32.0": "patches/@decocms%2Fblocks@8.32.0.patch"
   }
 }

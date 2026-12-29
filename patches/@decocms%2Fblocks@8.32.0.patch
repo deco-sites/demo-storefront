@@ -1,0 +1,48 @@
+diff --git a/dist/v8/preview/StudioChannel.js b/dist/v8/preview/StudioChannel.js
+index 21ea0ad657d244a4bc4eddcbc7f462da6b64041b..99f9161db305bec22d39f363e7b66fda1c45b98d 100644
+--- a/dist/v8/preview/StudioChannel.js
++++ b/dist/v8/preview/StudioChannel.js
+@@ -15,6 +15,9 @@
+  * Studio names in `{ type: "deco:load", url }` once, when the message comes
+  * from the parent at exactly one of the trusted origins and the URL is on
+  * exactly the origin of that message; the module talks to that origin alone.
++ * An MCP app in a host's sandbox (`https://<label>.apps.decocms.com`) may be the
++ * parent too, but no module loads from there: only from the exact list, which
++ * is why the module's origin is checked against the list and not the parent.
+  * Not framed, or with no valid origin, it does nothing (and a parent of
+  * another origin never gets the `deco:ready`, nor a message it sends an answer).
+  *
+@@ -40,10 +43,11 @@ try{t=JSON.parse(s.getAttribute("data-studio-origins")||"[]")}catch(e){}
+ if(!Array.isArray(t)||!t.length)return;
+ w.${GLOBAL}=true;
+ var seen={},fns=[];
++function ok(o){return t.indexOf(o)>=0||/^https:\\/\\/[a-z0-9-]+\\.apps\\.decocms\\.com$/.test(o)}
+ function send(o,m){p.postMessage(m,o)}
+ w.addEventListener("message",function(e){
+ var d=e.data,o=e.origin;
+-if(t.indexOf(o)<0||e.source!==p||!d||typeof d.type!=="string")return;
++if(!ok(o)||e.source!==p||!d||typeof d.type!=="string")return;
+ if(d.type!=="deco:load"){
+ if(d.type.indexOf("deco:")===0)return;
+ fns.slice().forEach(function(l){if(l.o===o)try{l.f(d)}catch(err){console.error("[deco] Studio module failed:",err)}});
+@@ -51,7 +55,7 @@ return}
+ var h;
+ if(typeof d.url!=="string")return;
+ try{h=new URL(d.url)}catch(err){return}
+-if(h.origin!==o)return;
++if(t.indexOf(h.origin)<0)return;
+ h=h.href;
+ if(seen[h])return;
+ seen[h]=1;
+@@ -62,8 +66,9 @@ return m.default({studioOrigin:o,url:h,send:function(x){send(o,x)},on:function(f
+ delete seen[h];
+ send(o,{type:"deco:load-error",url:h,message:String(err&&err.message||err)})})
+ });
+-var a=w.location.ancestorOrigins;
+-(a&&a.length?t.indexOf(a[0])<0?[]:[a[0]]:t).forEach(function(o){send(o,{type:"deco:ready"})});
++var a=w.location.ancestorOrigins,r=[];
++try{r=[new URL(document.referrer).origin].filter(function(x){return t.indexOf(x)<0&&ok(x)})}catch(err){}
++(a&&a.length?ok(a[0])?[a[0]]:[]:t.concat(r)).forEach(function(o){send(o,{type:"deco:ready"})});
+ })();`;
+ /**
+  * The Studio channel's bootstrap. Render it once, in the root layout's
