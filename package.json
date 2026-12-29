@@ -32,9 +32,9 @@
   "author": "deco.cx",
   "license": "MIT",
   "dependencies": {
-    "@decocms/apps-shopify": "^8.32.0",
-    "@decocms/blocks": "^8.32.0",
-    "@decocms/tanstack": "^8.32.0",
+    "@decocms/apps-shopify": "^8.37.0",
+    "@decocms/blocks": "^8.37.0",
+    "@decocms/tanstack": "^8.37.0",
     "@tanstack/react-query": "5.90.21",
     "@tanstack/react-router": "1.170.39",
     "@tanstack/react-start": "1.168.58",
@@ -63,7 +63,6 @@
     "wrangler": "^4.72.0"
   },
   "patchedDependencies": {
-    "@tanstack/start-server-core@1.169.37": "patches/@tanstack%2Fstart-server-core@1.169.37.patch",
-    "@decocms/blocks@8.32.0": "patches/@decocms%2Fblocks@8.32.0.patch"
+    "@tanstack/start-server-core@1.169.37": "patches/@tanstack%2Fstart-server-core@1.169.37.patch"
   }
 }
