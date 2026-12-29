@@ -61,5 +61,8 @@
     "typescript": "^5.9.3",
     "vite": "^7.3.1",
     "wrangler": "^4.72.0"
+  },
+  "patchedDependencies": {
+    "@tanstack/start-server-core@1.169.37": "patches/@tanstack%2Fstart-server-core@1.169.37.patch"
   }
 }
