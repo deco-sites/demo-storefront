@@ -1,4 +1,5 @@
 /** HeroScene (capybara redesign): the full-bleed night photo with the two-tone headline. */
+import { analytics } from "~/analytics";
 import { Ico, Motif } from "~/components/capy/Icons";
 import Img from "~/components/capy/Img";
 import type { CapyImage, Cta } from "~/components/capy/types";
@@ -34,6 +35,10 @@ export interface Props {
   } | null;
 }
 
+/** The site's own event: which button of the hero was clicked, nothing about who did it. */
+const trackClick = (button: "primary" | "secondary") =>
+  analytics.track("banner_click", { banner: "hero", button });
+
 export default function HeroScene({
   image,
   kicker,
@@ -63,12 +68,20 @@ export default function HeroScene({
         {(primaryCta || secondaryCta) && (
           <div className="ctas">
             {primaryCta && (
-              <a className="pill pill-lime" href={primaryCta.href}>
+              <a
+                className="pill pill-lime"
+                href={primaryCta.href}
+                onClick={() => trackClick("primary")}
+              >
                 {primaryCta.label} <Ico name="arrow" />
               </a>
             )}
             {secondaryCta && (
-              <a className="pill pill-line on-dark" href={secondaryCta.href}>
+              <a
+                className="pill pill-line on-dark"
+                href={secondaryCta.href}
+                onClick={() => trackClick("secondary")}
+              >
                 {secondaryCta.label}
               </a>
             )}

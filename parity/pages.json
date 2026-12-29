@@ -44,11 +44,12 @@
   },
   "thirdParty": {
     "$comment": "Deco Analytics is configured (src/runtime/RootDocument.tsx), but its tag is gated on the production hostname and the harness serves from localhost, so it never injects here. `analytics.decocdn.com` is blocked anyway: that gate is a line of site code, and a run that silently starts beaconing would put harness traffic in the production site's numbers. Belt and braces, on the side where a mistake is cheap. Every other third-party browser request is replayed from the per-case HAR.",
-    "block": ["https://analytics.decocdn.com/**"]
+    "block": ["https://analytics.decocdn.com/**", "https://analytics.decocms.com/**"]
   },
   "siteEnv": {
     "DECO_SITE": "",
-    "DECO_SITE_TOKEN": ""
+    "DECO_SITE_TOKEN": "",
+    "DECO_PRIVATE_KEY": ""
   },
   "ignoreHeaders": [],
   "pages": [
