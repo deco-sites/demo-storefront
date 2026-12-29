@@ -12,9 +12,12 @@ import { contentClient } from "@decocms/tanstack/server";
 import { env } from "cloudflare:workers";
 import blocks from "../.deco";
 
-// The Studio site (a var in wrangler.jsonc). The token is optional: it only authenticates telemetry.
+// The Studio site (a var in wrangler.jsonc). The private key is optional: it only authenticates
+// telemetry. Until the secret DECO_PRIVATE_KEY is set, the older DECO_SITE_TOKEN does it; one key is
+// used, so nothing is sent twice.
 const site = env.DECO_SITE as string;
-const token = (env.DECO_SITE_TOKEN as string | undefined) || undefined;
+const privateKey =
+  ((env.DECO_PRIVATE_KEY || env.DECO_SITE_TOKEN) as string | undefined) || undefined;
 
 /**
  * The telemetry identity (/next/telemetry): `service.name` from DECO_SITE_NAME, the environment from
@@ -39,9 +42,9 @@ const defaults = { errorSampleRate: 1 };
 const options = {
   blocks,
   site,
-  token,
-  // Telemetry goes to the hosted Deco CMS collector, which the token authenticates
-  // (/next/telemetry#choose-where-telemetry-goes); without a token it goes nowhere. `vite dev` sends
+  privateKey,
+  // Telemetry goes to the hosted Deco CMS collector, which the private key authenticates
+  // (/next/telemetry#choose-where-telemetry-goes); without one it goes nowhere. `vite dev` sends
   // nothing.
   telemetry: import.meta.env.DEV ? (false as const) : { resource, defaults },
 };

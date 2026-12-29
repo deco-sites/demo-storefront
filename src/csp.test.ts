@@ -50,6 +50,14 @@ test("DECO_STUDIO_ORIGIN replaces Studio's origins in script-src (a local Studio
   });
 });
 
+test("events and the heatmap view may use both analytics addresses", () => {
+  for (const host of ["analytics.decocdn.com", "analytics.decocms.com"]) {
+    for (const name of ["connect-src", "script-src"]) {
+      assert.ok(sources(CSP_DIRECTIVES, name).includes(host), `${name} ${host}`);
+    }
+  }
+});
+
 test("the site's own script sources and other directives are kept", () => {
   withEnv(undefined, () => {
     const policy = withStudioCsp(CSP_DIRECTIVES);

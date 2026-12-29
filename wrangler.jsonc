@@ -21,11 +21,11 @@
   "version_metadata": {
     "binding": "CF_VERSION_METADATA"
   },
-  // Telemetry (/next/telemetry#choose-where-telemetry-goes): with DECO_SITE and DECO_SITE_TOKEN set
-  // (below and as a secret), the site sends to the hosted Deco CMS collector, which verifies the
-  // token and stamps every signal with the site. There is no other destination. `vite dev` sends
-  // nothing (src/cms.ts); the parity harness turns it off. The tail worker above keeps capturing
-  // uncaught errors.
+  // Telemetry (/next/telemetry#choose-where-telemetry-goes): with DECO_SITE (below) and the secret
+  // DECO_PRIVATE_KEY (or the older DECO_SITE_TOKEN, used while the first is not set), the site sends
+  // to the hosted Deco CMS collector, which verifies the key and stamps every signal with the
+  // site. There is no other destination. `vite dev` sends nothing (src/cms.ts); the parity harness
+  // turns it off. The tail worker above keeps capturing uncaught errors.
   // Keep the rotated Shopify credential in the managed Worker secret.
   "secrets": { "required": ["SHOPIFY_STOREFRONT_ACCESS_TOKEN"] },
   "vars": {
@@ -36,8 +36,8 @@
     "SHOPIFY_STORE_NAME": "gimenesdevstore",
     // Hosted Deco CMS (/next/hosted#cloudflare-workers): the Studio site whose published release the
     // worker reads from the delivery CDN at runtime (content is never bundled), so a publish goes
-    // live without a deploy. The token (a secret) only authenticates telemetry:
-    //   wrangler secret put DECO_SITE_TOKEN
+    // live without a deploy. The private key (a secret) only authenticates telemetry:
+    //   wrangler secret put DECO_PRIVATE_KEY
     "DECO_SITE": "demo-storefront"
   }
 }

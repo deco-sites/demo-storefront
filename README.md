@@ -132,7 +132,10 @@ Content isn't bundled: the worker reads the release published in Studio for the 
 delivery CDN at runtime, so a publish goes live without a deploy. A production deploy runs `deco check`
 (production content against this build's schema; content it rejects fails the deploy) and
 `deco schema push` (Studio's forms follow the deployed code), with a Studio API key as `DECO_TOKEN`.
-Worker secrets: `DECO_SITE_TOKEN` (telemetry to the hosted collector)
+The site has two keys, created in its "Site data" screen in the editor. The private one is the Worker secret
+`DECO_PRIVATE_KEY` (telemetry to the hosted collector; while it is not set, the older `DECO_SITE_TOKEN` is used).
+The public one goes in `PUBLIC_KEY` in `src/analytics.ts` and turns on browser analytics in place of the older tag.
+Worker secrets: `DECO_PRIVATE_KEY`, `DECO_SITE_TOKEN`
 and `OTEL_EXPORTER_OTLP_HEADERS` (the collector's auth header); see `wrangler.jsonc`.
 
 Cutover to a Studio with the "Blocks v8 site" switch: before the first `deco schema push`, an organization

@@ -8,6 +8,7 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { HeadContent, Outlet, ScriptOnce, Scripts, useRouterState } from "@tanstack/react-router";
 import { DecoPreview } from "@decocms/tanstack/react";
+import { PUBLIC_KEY } from "../analytics";
 
 /** The DECO.events bus. Events dispatched before a subscriber exists are replayed to it. */
 const EVENTS_BOOTSTRAP = `
@@ -150,7 +151,8 @@ declare global {
 }
 
 /**
- * Deco Analytics — the first-party collector (decocms/analytics).
+ * Deco Analytics — the first-party collector (decocms/analytics), by its older tag. Rendered only
+ * while the site has no public key: with one, src/analytics.ts collects instead, never both.
  *
  * KEYED, not Host-resolved. The collector reads the `Host` header of the request for its own
  * bundle, which only works on a zone it has a route on (`analytics.decocdn.com/_dq/*`,
@@ -229,7 +231,7 @@ export function RootDocument({ children }: { children?: ReactNode }) {
         {children}
         <DecoPreview site="demo-storefront" />
         <ScriptOnce children={DATA_EVENT_OBSERVER} />
-        <ScriptOnce children={DECO_ANALYTICS_TAG} />
+        {!PUBLIC_KEY && <ScriptOnce children={DECO_ANALYTICS_TAG} />}
         <Scripts />
       </body>
     </html>
