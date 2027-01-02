@@ -112,7 +112,9 @@ export default function HotspotBannerSection({ banner, previews = [] }: ViewProp
           )}
           {pins.map((pin, index) => {
             const preview = previews[index] ?? null;
-            const label = preview?.title ?? pin.label ?? `Pin ${index + 1}`;
+            const name = preview?.title ?? pin.label;
+            // The accessible name starts with the number shown in the circle (WCAG 2.5.3).
+            const label = name ? `${index + 1}. ${name}` : `Pin ${index + 1}`;
             const shown = open === index;
             // The card opens away from the nearest edges, so it stays inside the image.
             const below = pin.y < 45;
